@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html langu="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning DNA™ Test – VidyapurtiGPT / VPT</title>
+  <meta name="description" content="Discover your unique learning style in 5 minutes." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>India</text></svg>">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /**
+     * VidyapurtiGPT / VPT – PROPRIETARY & CONFIDENTIAL
+     * Learning DNA™ Test – Full Styles
+     * © 2025–2030 VidyapurtiGPT / VPT. All Rights Reserved.
+     */
+    :root {
+      --primary: #ff512f;
+      --secondary: #f09819;
+      --bg: #0f0c29;
+      --card: rgba(255,255,255,0.08);
+      --text: #ffffff;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-attachment: fixed;
+    }
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 48px 36px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+    }
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .tagline { font-size: 1.3rem; opacity: 0.9; margin-bottom: 40px; font-weight: 500; }
+    .progress-container { height: 12px; background: rgba(255,255,255,0.15); border-radius: 50px; overflow: hidden; margin: 36px 0 20px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 50px; transition: width 0.8s ease; }
+    .question-number { opacity: 0.8; font-weight: 500; }
+    .question { font-size: 1.7rem; font-weight: 700; margin: 32px 0; line-height: 1.4; }
+    .options { display: flex; flex-direction: column; gap: 18px; margin-top: 36px; }
+    .option {
+      padding: 22px 24px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid transparent;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .option:hover { background: rgba(255,255,255,0.2); border-color: var(--primary); transform: translateY(-6px); }
+    .option.selected { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; transform: scale(1.04); }
+    .next-btn {
+      margin-top: 48px;
+      padding: 18px 50px;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: not-allowed;
+      opacity: 0.5;
+      transition: all 0.4s;
+    }
+    .next-btn.active {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      opacity: 1;
+      cursor: pointer;
+    }
+    .next-btn.active:hover { transform: translateY(-4px) scale(1.06); }
+    .result h2 { font-size: 2rem; margin: 20px 0; }
+    .dna-badge {
+      width: 140px; height: 140px; background: linear-gradient(45deg, var(--primary), var(--secondary));
+      border-radius: 50%; margin: 30px auto; display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem; animation: pulse 3s infinite;
+    }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    footer { margin-top: 60px; opacity: 0.7; font-size: 0.95rem; }
+    footer a { color: var(--primary); text-decoration: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">VidyapurtiGPT</div>
+    <div class="tagline">Discover Your Learning DNA™ in 5 Minutes</div>
+
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="question-number">Question <span id="currentQ">1</span> of <span id="totalQ">10</span></div>
+
+    <div id="testArea">
+      <div class="question" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <button class="next-btn" id="nextBtn" disabled>Next</button>
+    </div>
+
+    <div id="resultArea" class="result hidden">
+      <div class="dna-badge">DNA</div>
+      <h2>Your Learning DNA™ is Ready!</h2>
+      <div id="dnaResult" style="line-height:2.2; font-size:1.2rem;"></div>
+      <button class="next-btn active" onclick="alert('Welcome to VidyapurtiGPT! App coming soon.')">
+        Enter VidyapurtiGPT →
+      </button>
+    </div>
+
+    <footer>© 2025–2030 VidyapurtiGPT / VPT • All Rights Reserved</footer>
+  </div>
+
+<script>
+/**
+ * VidyapurtiGPT / VPT – Learning DNA™ Test Engine
+ * © 2025–2030 VidyapurtiGPT / VPT. All Rights Reserved.
+ */
+const TOTAL = 10;
+const questions = [
+  {q:"When learning something new, what works best?", opts:["Videos/Animations","Listening","Reading","Hands-on"]},
+  {q:"How fast do you grasp new concepts?", opts:["Very fast","Fast","Average","Need time"]},
+  {q:"Which subject excites you most?", opts:["Physics/Maths","Chemistry","Biology","History/Geography"]},
+  {q:"You see 10 images for 30s. How many do you remember after 2 min?", opts:["8–10","5–7","3–4","1–2"]},
+  {q:"Last 20 min of exam?", opts:["Peak performance","Normal","Silly mistakes","Mind blank"]},
+  {q:"Study preference?", opts:["Alone","With 1–2 friends","Group","No preference"]},
+  {q:"Can you study till 2 AM?", opts:["Yes easily","Yes but tired","Sometimes","No"]},
+  {q:"Examples needed to understand?", opts:["1 is enough","2–3","5–7","10+ or hands-on"]},
+  {q:"Dream rank?", opts:["Top 100","Top 1000","Good college","Just clear"]},
+  {q:"Why do you study?", opts:["Success & Money","Knowledge","Parents","Degree/Job"]}
+];
+
+let current = 0, answers = [];
+
+function start() {
+  document.getElementById("totalQ").textContent = TOTAL;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if (current >= TOTAL) { calculateAndShow(); return; }
+  document.getElementById("currentQ").textContent = current + 1;
+  document.getElementById("questionText").textContent = questions[current].q;
+  document.getElementById("optionsContainer").innerHTML = questions[current].opts.map((opt,i) => 
+    `<div class="option" onclick="choose(${i})">${opt}</div>`
+  ).join("");
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").classList.remove("active");
+  document.getElementById("progressBar").style.width = (current/TOTAL*100) + "%";
+}
+
+function choose(i) {
+  document.querySelectorAll(".option").forEach((el,idx) => el.classList.toggle("selected", idx===i));
+  answers[current] = i;
+  document.getElementById("nextBtn").disabled = false;
+  document.getElementById("nextBtn").classList.add("active");
+}
+
+function next() {
+  if (answers[current] === undefined) return;
+  current++;
+  loadQuestion();
+}
+
+function calculateAndShow() {
+  document.getElementById("testArea").classList.add("hidden");
+  document.getElementById("resultArea").classList.remove("hidden");
+
+  const a = answers;
+  const style = a[0]===0 ? "Visual" : a[0]===1 ? "Auditory" : a[0]===2 ? "Reading/Writing" : "Kinesthetic";
+  const speed = ["Very Fast","Fast","Average","Slow"][a[1]||2];
+  const subject = ["Physics/Maths","Chemistry","Biology","Social Science"][a[2]||0];
+  const goal = ["Top 100","Top 1000","Good College","Clear Exam"][a[8]||2];
+
+  document.getElementById("dnaResult").innerHTML = `
+    <h3>Dominant Style: <strong style="color:#ff512f">${style} Learner</strong></h3>
+    <h3>Speed: <strong>${speed}</strong></h3>
+    <h3>Favorite Subject: <strong>${subject}</strong></h3>
+    <h3>Dream Rank: <strong>${goal}</strong></h3>
+    <p>Your personalized plan is ready!</p>
+  `;
+  document.getElementById("progressBar").style.width = "100%";
+}
+
+document.getElementById("nextBtn").addEventListener("click", next);
+document.addEventListener("keypress", e => { if(e.key==="Enter" && !document.getElementById("nextBtn").disabled) next(); });
+start();
+</script>
+
+</body>
+</html>

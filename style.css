@@ -1,0 +1,348 @@
+/**
+ * VidyapurtiGPT / VPT – PROPRIETARY & CONFIDENTIAL
+ * Learning DNA™ Test – Full Stylesheet
+ * © 2025–2030 VidyapurtiGPT / VPT. All Rights Reserved Worldwide.
+ * Unauthorized use, copying, or distribution is strictly prohibited.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap');
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --primary-gradient: linear-gradient(135deg, #ff512f, #f09819);
+  --primary-gradient-hover: linear-gradient(135deg, #e6451f, #e0870f);
+  --bg-dark: #0f0c29;
+  --bg-darker: #0a0820;
+  --card-glass: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.85);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --accent-orange: #ff512f;
+  --accent-yellow: #f09819;
+  --success: #00c853;
+  --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 40px rgba(255, 81, 47, 0.4);
+  --border-radius: 24px;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== GLOBAL RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--bg-dark);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===== BACKGROUND GRADIENT ANIMATION ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 30% 70%, rgba(255, 81, 47, 0.15), transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(240, 152, 25, 0.15), transparent 50%);
+  z-index: -1;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  max-width: 500px;
+  width: 100%;
+  background: var(--card-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--border-radius);
+  padding: 48px 36px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--card-border);
+  position: relative;
+  overflow: hidden;
+  animation: floatIn 1.2s ease-out;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Glass overlay effect */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 4s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+/* ===== LOGO & TAGLINE ===== */
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 20px rgba(255, 81, 47, 0.3);
+}
+
+.tagline {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0.92;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #ffffff, #cccccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50px;
+  overflow: hidden;
+  margin: 36px 0 20px;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-gradient);
+  border-radius: 50px;
+  transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: progressGlow 2s infinite;
+}
+
+@keyframes progressGlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.question-number {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* ===== QUESTIONS & OPTIONS ===== */
+.question {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 32px 0;
+  background: linear-gradient(90deg, #ffffff, #e0e0e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.option {
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.option::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: 0.6s;
+}
+
+.option:hover::before {
+  left: 100%;
+}
+
+.option:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent-orange);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(255, 81, 47, 0.25);
+}
+
+.option.selected {
+  background: var(--primary-gradient);
+  color: white;
+  border-color: transparent;
+  transform: scale(1.04);
+  box-shadow: var(--shadow-glow);
+  font-weight: 700;
+}
+
+/* ===== BUTTONS ===== */
+.next-btn {
+  margin-top: 48px;
+  padding: 18px 48px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: not-allowed;
+  opacity: 0.5;
+  transition: var(--transition);
+  min-width: 200px;
+}
+
+.next-btn.active {
+  background: var(--primary-gradient);
+  opacity: 1;
+  cursor: pointer;
+  box-shadow: 0 15px 40px rgba(255, 81, 47, 0.4);
+}
+
+.next-btn.active:hover {
+  background: var(--primary-gradient-hover);
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 20px 50px rgba(255, 81, 47, 0.5);
+}
+
+/* ===== RESULT SECTION ===== */
+.result {
+  animation: fadeInUp 1s ease-out;
+}
+
+.dna-badge {
+  width: 140px;
+  height: 140px;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  box-shadow: var(--shadow-glow);
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+#dnaResult h3 {
+  font-size: 1.6rem;
+  margin: 20px 0;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  margin-top: 60px;
+  font-size: 0.95rem;
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+footer a {
+  color: var(--accent-orange);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .container { padding: 36px 24px; }
+  .logo { font-size: 2.6rem; }
+  .question { font-size: 1.45rem; }
+  .option { padding: 18px 20px; font-size: 1.05rem; }
+}
